@@ -3,6 +3,7 @@
 from collections import deque
 from dataclasses import dataclass
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+import os
 import time
 
 from lumine2_client.step_log import StepLogger
@@ -13,6 +14,16 @@ RETRY_BACKOFF_SECONDS = 0.25
 MAX_RETRY_BACKOFF_SECONDS = 2.0
 INVALID_ACTION_RESET_THRESHOLD = 5
 INPUT_HANDOFF_GRACE_SECONDS = 0.100
+
+
+def _handoff_grace_seconds() -> float:
+    raw = os.environ.get("LUMINE_HANDOFF_GRACE_MS")
+    if raw:
+        try:
+            return max(0.0, float(raw) / 1000.0)
+        except ValueError:
+            pass
+    return INPUT_HANDOFF_GRACE_SECONDS
 
 
 @dataclass
@@ -43,7 +54,7 @@ def _execute_batch(game, action, timing, release_keys, next_response=None, *, co
             game._release_keys(game.active_keys & release_keys)
             if game.active_keys:
                 started = time.perf_counter()
-                deadline = started + INPUT_HANDOFF_GRACE_SECONDS
+                deadline = started + _handoff_grace_seconds()
                 try:
                     while not next_response.done():
                         game._check_realtime_input()

@@ -251,34 +251,40 @@ def close_display():
 def start_capture(monitor_index, *, window=None, store_frame, capture_failed, capture_closed,
                   stop_event=None, min_capture_interval=MIN_CAPTURE_INTERVAL):
     from windows_capture import WindowsCapture, Frame, InternalCaptureControl
+
+    def _start(use_draw_border: bool):
+        kwargs = {"cursor_capture": True, "monitor_index": monitor_index}
+        if use_draw_border:
+            kwargs["draw_border"] = False
+        capture = WindowsCapture(**kwargs)
+        last_capture_monotonic = None
+
+        @capture.event
+        def on_frame_arrived(frame: Frame, capture_control: InternalCaptureControl):
+            nonlocal last_capture_monotonic
+            try:
+                now = time.monotonic()
+                if (min_capture_interval > 0.0
+                        and last_capture_monotonic is not None
+                        and (now - last_capture_monotonic) < min_capture_interval):
+                    return
+                last_capture_monotonic = now
+                # Keep raw BGRA with a single contiguous memcpy instead of full-resolution
+                # BGRA->BGR conversion + double copy; alpha is stripped after 720p downscale.
+                store_frame(frame.frame_buffer)
+            except Exception as exc:
+                capture_failed(exc)
+
+        @capture.event
+        def on_closed():
+            capture_closed()
+
+        return capture.start_free_threaded()
+
     try:
-        capture = WindowsCapture(cursor_capture=True, draw_border=False, monitor_index=monitor_index)
+        return _start(use_draw_border=True)
     except Exception:
-        capture = WindowsCapture(cursor_capture=True, monitor_index=monitor_index)
-
-    last_capture_monotonic = None
-
-    @capture.event
-    def on_frame_arrived(frame: Frame, capture_control: InternalCaptureControl):
-        nonlocal last_capture_monotonic
-        try:
-            now = time.monotonic()
-            if (min_capture_interval > 0.0
-                    and last_capture_monotonic is not None
-                    and (now - last_capture_monotonic) < min_capture_interval):
-                return
-            last_capture_monotonic = now
-            # Keep raw BGRA with a single contiguous memcpy instead of full-resolution
-            # BGRA->BGR conversion + double copy; alpha is stripped after 720p downscale.
-            store_frame(frame.frame_buffer)
-        except Exception as exc:
-            capture_failed(exc)
-
-    @capture.event
-    def on_closed():
-        capture_closed()
-
-    return capture.start_free_threaded()
+        return _start(use_draw_border=False)
 
 
 def foreground_window():

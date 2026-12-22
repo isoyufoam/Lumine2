@@ -31,6 +31,16 @@
       "instruction": "Progress through the main storyline",
       "handoff_release_keys": ["W", "A", "S", "D"],
       "process_name": "Spider-Man2.exe"
+    },
+    "honkai_star_rail_android_cn": {
+      "instruction": "推进游戏主线剧情，点击屏幕按钮完成对话、探索与回合制战斗",
+      "handoff_release_keys": ["LB"],
+      "process_name": "scrcpy.exe"
+    },
+    "honkai_star_rail_qtscrcpy_cn": {
+      "instruction": "在匹诺康尼的黄金的时刻中央广场不停地绕圈奔跑，持续按住 W 和 Shift 保持疾跑，并通过平稳转动鼠标视角绕开障碍物和围栏，不要停下来或打开任何菜单",
+      "handoff_release_keys": [],
+      "process_name": "QtScrcpy.exe"
     }
   }
 }

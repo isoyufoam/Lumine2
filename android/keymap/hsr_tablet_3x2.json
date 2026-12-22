@@ -1,0 +1,170 @@
+{
+  "switchKey": "Key_QuoteLeft",
+  "mouseMoveMap": {
+    "startPos": {
+      "x": 0.55,
+      "y": 0.45
+    },
+    "speedRatioX": 3.0,
+    "speedRatioY": 1.5,
+    "speedRatio": 10
+  },
+  "keyMapNodes": [
+    {
+      "comment": "移动摇杆 (WASD)",
+      "type": "KMT_STEER_WHEEL",
+      "centerPos": {
+        "x": 0.19,
+        "y": 0.80
+      },
+      "leftOffset": 0.10,
+      "rightOffset": 0.10,
+      "upOffset": 0.14,
+      "downOffset": 0.12,
+      "leftKey": "Key_A",
+      "rightKey": "Key_D",
+      "upKey": "Key_W",
+      "downKey": "Key_S"
+    },
+    {
+      "comment": "冲刺/疾跑 (Shift)",
+      "type": "KMT_CLICK",
+      "key": "Key_Shift",
+      "pos": {
+        "x": 0.93,
+        "y": 0.88
+      },
+      "switchMap": false
+    },
+    {
+      "comment": "冲刺/疾跑 (鼠标右键)",
+      "type": "KMT_CLICK",
+      "key": "RightButton",
+      "pos": {
+        "x": 0.93,
+        "y": 0.88
+      },
+      "switchMap": false
+    },
+    {
+      "comment": "普通攻击 (鼠标左键)",
+      "type": "KMT_CLICK",
+      "key": "LeftButton",
+      "pos": {
+        "x": 0.83,
+        "y": 0.79
+      },
+      "switchMap": false
+    },
+    {
+      "comment": "施放秘技 (E)",
+      "type": "KMT_CLICK",
+      "key": "Key_E",
+      "pos": {
+        "x": 0.73,
+        "y": 0.88
+      },
+      "switchMap": false
+    },
+    {
+      "comment": "交互/对话 (F)",
+      "type": "KMT_CLICK",
+      "key": "Key_F",
+      "pos": {
+        "x": 0.67,
+        "y": 0.57
+      },
+      "switchMap": false
+    },
+    {
+      "comment": "切换角色1",
+      "type": "KMT_CLICK",
+      "key": "Key_1",
+      "pos": {
+        "x": 0.93,
+        "y": 0.28
+      },
+      "switchMap": false
+    },
+    {
+      "comment": "切换角色2",
+      "type": "KMT_CLICK",
+      "key": "Key_2",
+      "pos": {
+        "x": 0.93,
+        "y": 0.38
+      },
+      "switchMap": false
+    },
+    {
+      "comment": "切换角色3",
+      "type": "KMT_CLICK",
+      "key": "Key_3",
+      "pos": {
+        "x": 0.93,
+        "y": 0.47
+      },
+      "switchMap": false
+    },
+    {
+      "comment": "切换角色4",
+      "type": "KMT_CLICK",
+      "key": "Key_4",
+      "pos": {
+        "x": 0.93,
+        "y": 0.56
+      },
+      "switchMap": false
+    },
+    {
+      "comment": "小地图 (M)",
+      "type": "KMT_CLICK",
+      "key": "Key_M",
+      "pos": {
+        "x": 0.08,
+        "y": 0.14
+      },
+      "switchMap": true
+    },
+    {
+      "comment": "手机菜单 (Esc)",
+      "type": "KMT_CLICK",
+      "key": "Key_Escape",
+      "pos": {
+        "x": 0.03,
+        "y": 0.07
+      },
+      "switchMap": true
+    },
+    {
+      "comment": "任务列表 (J)",
+      "type": "KMT_CLICK",
+      "key": "Key_J",
+      "pos": {
+        "x": 0.03,
+        "y": 0.23
+      },
+      "switchMap": true
+    },
+    {
+      "comment": "背包 (B)",
+      "type": "KMT_CLICK",
+      "key": "Key_B",
+      "pos": {
+        "x": 0.84,
+        "y": 0.05
+      },
+      "switchMap": true
+    },
+    {
+      "comment": "角色界面 (C)",
+      "type": "KMT_CLICK",
+      "key": "Key_C",
+      "pos": {
+        "x": 0.95,
+        "y": 0.05
+      },
+      "switchMap": true
+    }
+  ]
+}
